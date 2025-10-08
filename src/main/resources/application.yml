@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: research-paper-api
+  threads:
+    virtual:
+      enabled: true
+
+  datasource:
+    name: appdb
+    url: jdbc:h2:mem:appdb
+    username: sa
+    password:
+    driverClassName: org.h2.Driver
+    hikari:
+      maximum-pool-size: 50
+      connection-timeout: 30000
+      minimum-idle: 5
+      idle-timeout: 30000
+      max-lifetime: 180000
+      validation-timeout: 5000
+      pool-name: HikariPool
+    generate-unique-name: false
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+  h2:
+    console:
+      enabled: true
+
+security:
+  login-file: login.json
+  jwt:
+    token:
+      secret: ZTEzYjNiYjZkYzlmOTg2ZjVjMGZmYTIxNmZmNDEwNGYzMTUyNDJjNGU1NzA0NDRmOTUzY2U3ZDljYTcxNTA1OQ==
+      expire-length: 172800000
